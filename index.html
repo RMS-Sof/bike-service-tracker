@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Duro & Jupyter Service Tracker</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        padding: 20px;
+    }
+    h1 {
+        text-align: center;
+        color: #333;
+    }
+    .container {
+        max-width: 600px;
+        margin: auto;
+    }
+    .section {
+        background: white;
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .section h2 {
+        margin-bottom: 15px;
+        color: #444;
+    }
+    label {
+        display: block;
+        margin: 10px 0 5px;
+        font-weight: bold;
+    }
+    input[type="date"], input[type="number"] {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+    button {
+        background: #4CAF50;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        margin-right: 10px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #45a049;
+    }
+    .output {
+        margin-top: 10px;
+        color: #555;
+        font-size: 0.95em;
+        background: #f9f9f9;
+        padding: 10px;
+        border-radius: 4px;
+    }
+</style>
+</head>
+<body>
+
+<h1>Duro & Jupyter Service Tracker</h1>
+<div class="container">
+
+    <!-- Duro Section -->
+    <div class="section" id="duroSection">
+        <h2>Section 1 - Duro</h2>
+        <label for="duroDate">Last Service Date</label>
+        <input type="date" id="duroDate">
+
+        <label for="duroKm">Kilometer (Integer)</label>
+        <input type="number" id="duroKm" placeholder="Enter kilometers">
+
+        <button onclick="saveData('duro')">Save Duro</button>
+        <button onclick="loadData('duro')">Load Duro</button>
+        <div class="output" id="duroOutput"></div>
+    </div>
+
+    <!-- Jupyter Section -->
+    <div class="section" id="jupyterSection">
+        <h2>Section 2 - Jupyter</h2>
+        <label for="jupyterDate">Service Date</label>
+        <input type="date" id="jupyterDate">
+
+        <label for="jupyterKm">Kilometer (Integer)</label>
+        <input type="number" id="jupyterKm" placeholder="Enter kilometers">
+
+        <button onclick="saveData('jupyter')">Save Jupyter</button>
+        <button onclick="loadData('jupyter')">Load Jupyter</button>
+        <div class="output" id="jupyterOutput"></div>
+    </div>
+
+</div>
+
+<script>
+function saveData(section) {
+    const date = document.getElementById(section + 'Date').value;
+    const km = document.getElementById(section + 'Km').value;
+
+    if (!date || !km) {
+        alert("Please fill out both fields before saving.");
+        return;
+    }
+
+    localStorage.setItem(section + '_date', date);
+    localStorage.setItem(section + '_km', km);
+
+    alert(section.charAt(0).toUpperCase() + section.slice(1) + " data saved!");
+    loadData(section); // refresh display immediately
+}
+
+function loadData(section) {
+    const date = localStorage.getItem(section + '_date') || "";
+    const km = localStorage.getItem(section + '_km') || "";
+
+    // Set input fields with stored values (if available)
+    document.getElementById(section + 'Date').value = date;
+    document.getElementById(section + 'Km').value = km;
+
+    // Display output summary
+    document.getElementById(section + 'Output').innerHTML =
+        date && km
+        ? `<strong>Date:</strong> ${date}<br><strong>Kilometers:</strong> ${km}`
+        : "No data saved yet.";
+}
+
+// Auto-load data for both sections on page load
+window.addEventListener('DOMContentLoaded', () => {
+    loadData('duro');
+    loadData('jupyter');
+});
+</script>
+
+</body>
+</html>
